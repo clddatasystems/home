@@ -72,7 +72,7 @@ h2 {
   display: block;
 }
 
-/* Navigation */
+/* NAVIGATION */
 
 header {
   position: fixed;
@@ -137,7 +137,7 @@ nav {
   cursor: pointer;
 }
 
-/* Hero */
+/* HERO */
 
 .hero {
   min-height: 760px;
@@ -261,7 +261,7 @@ nav {
 .tag-two { right: -8%; top: 42%; }
 .tag-three { bottom: 10%; left: 5%; }
 
-/* Value strip */
+/* VALUE STRIP */
 
 .value-strip {
   background: var(--bg-light);
@@ -288,7 +288,7 @@ nav {
   margin-right: 8px;
 }
 
-/* About */
+/* ABOUT */
 
 .about-grid {
   display: grid;
@@ -331,7 +331,7 @@ nav {
   font-size: .94rem;
 }
 
-/* Services */
+/* SERVICES */
 
 .services { background: var(--bg-light); }
 
@@ -376,7 +376,7 @@ nav {
   font-size: .95rem;
 }
 
-/* Industries */
+/* INDUSTRIES */
 
 .industries-grid {
   display: grid;
@@ -397,7 +397,7 @@ nav {
   margin-right: 9px;
 }
 
-/* Process */
+/* PROCESS */
 
 .process { background: var(--bg-light); }
 
@@ -427,7 +427,7 @@ nav {
   font-size: .92rem;
 }
 
-/* Contact */
+/* CONTACT */
 
 .contact {
   background:
@@ -438,6 +438,7 @@ nav {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
   gap: 70px;
+  align-items: start;
 }
 
 .contact-info p {
@@ -446,61 +447,23 @@ nav {
 }
 
 .contact-form {
-  background: var(--bg-light);
-  padding: 35px;
+  background: #ffffff;
+  padding: 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
+  overflow: hidden;
 }
 
-.form-group { margin-bottom: 19px; }
-
-.form-group label {
+.contact-form iframe {
   display: block;
-  font-size: .88rem;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
   width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 13px 15px;
-  color: white;
-  font-family: inherit;
-  font-size: .95rem;
-  border-radius: 5px;
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--teal);
-}
-
-.form-group textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.form-group select option { background: var(--bg); }
-
-.contact-form button {
+  min-height: 1058px;
+  height: 1058px;
   border: none;
-  cursor: pointer;
-  width: 100%;
+  border-radius: 5px;
 }
 
-.form-note {
-  color: var(--muted);
-  font-size: .8rem;
-  margin-top: 13px;
-}
-
-/* Footer */
+/* FOOTER */
 
 footer {
   background: #080f1b;
@@ -523,20 +486,32 @@ footer p {
 
 footer a { color: var(--teal); }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media(max-width: 850px) {
-  .hero-grid, .about-grid, .contact-grid {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-visual { max-width: 480px; margin: 0 auto; width: 100%; }
+  .hero-visual {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
 
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-  .industries-grid { grid-template-columns: repeat(2, 1fr); }
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   .hero { min-height: auto; }
+
+  .contact-grid { gap: 35px; }
 }
 
 @media(max-width: 650px) {
@@ -572,18 +547,33 @@ footer a { color: var(--teal); }
 
   .visual-box { max-width: 290px; }
 
-  .visual-center { width: 115px; height: 115px; }
+  .visual-center {
+    width: 115px;
+    height: 115px;
+  }
 
   .tag-one { left: -3%; }
   .tag-two { right: -3%; }
 
   .services-grid,
   .process-grid,
-  .industries-grid { grid-template-columns: 1fr; }
+  .industries-grid {
+    grid-template-columns: 1fr;
+  }
 
-  .contact-form { padding: 24px; }
+  .contact-form {
+    padding: 8px;
+  }
 
-  .footer-content { flex-direction: column; align-items: flex-start; }
+  .contact-form iframe {
+    min-height: 1100px;
+    height: 1100px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 </style>
@@ -877,56 +867,20 @@ footer a { color: var(--teal); }
       </p>
     </div>
 
-    <form class="contact-form"
-      action="https://formspree.io/f/YOUR_FORM_ID"
-      method="POST">
+    <!-- GOOGLE FORMS EMBED -->
 
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name"
-          placeholder="Your name" required>
-      </div>
-
-      <div class="form-group">
-        <label for="company">Company / Organization</label>
-        <input type="text" id="company" name="company"
-          placeholder="Your organization">
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email"
-          placeholder="you@company.com" required>
-      </div>
-
-      <div class="form-group">
-        <label for="service">What can we help with?</label>
-        <select id="service" name="service" required>
-          <option value="">Select a service</option>
-          <option>GIS & Spatial Solutions</option>
-          <option>Workflow Automation</option>
-          <option>Reporting & Data Integration</option>
-          <option>Web GIS & Custom Applications</option>
-          <option>Other / Not Sure Yet</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Tell us about your project</label>
-        <textarea id="message" name="message"
-          placeholder="Describe your current challenge or project..."
-          required></textarea>
-      </div>
-
-      <button type="submit" class="btn btn-primary">
-        Submit Inquiry →
-      </button>
-
-      <p class="form-note">
-        Your information will only be used to respond to your inquiry.
-      </p>
-
-    </form>
+    <div class="contact-form">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdScpJv0BlsT4V-9wyqf9OqiZc_X5PG9jxw9GZadTb73FNa_w/viewform?embedded=true"
+        width="100%"
+        height="1058"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="CLD Systems Project Inquiry Form">
+        Loading…
+      </iframe>
+    </div>
 
   </div>
 </section>
